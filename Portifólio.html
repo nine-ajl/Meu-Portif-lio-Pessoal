@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karine Menezes — Dados & Automação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&family=Fraunces:ital,wght@0,300;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0e14;
+    --bg2: #10141c;
+    --bg3: #161b26;
+    --accent: #00e5b0;
+    --accent2: #00a8ff;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --border: rgba(255,255,255,0.07);
+    --card: rgba(255,255,255,0.04);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(11,14,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,229,176,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name .first { color: var(--text); }
+  .hero-name .last { color: var(--accent); }
+
+  .hero-tagline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 560px;
+    margin-bottom: 3rem;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0e14;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: #00ffcc;
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-lr;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+    line-height: 1.1;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: rgba(232,234,240,0.7);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  .about-text p strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .stat-box {
+    background: var(--bg2);
+    padding: 2rem;
+  }
+
+  .stat-box .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-box .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* SKILLS */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .skill-category {
+    background: var(--bg2);
+    padding: 2rem;
+  }
+
+  .skill-category h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: rgba(232,234,240,0.75);
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,176,0.05);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--bg2);
+    padding: 2rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: transparent;
+    transition: background 0.2s;
+  }
+
+  .project-card:hover { background: var(--bg3); }
+  .project-card:hover::before { background: var(--accent); }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .project-card.featured::before { background: var(--accent); }
+
+  .project-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 1rem;
+  }
+
+  .project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.02em;
+  }
+
+  .project-card .subtitle {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    margin-bottom: 1rem;
+  }
+
+  .project-card p {
+    font-size: 0.9rem;
+    color: rgba(232,234,240,0.6);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-card .tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba(0,229,176,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,176,0.2);
+    letter-spacing: 0.05em;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .project-link:hover { color: var(--accent); }
+
+  .project-link::after {
+    content: '→';
+    transition: transform 0.2s;
+  }
+
+  .project-link:hover::after { transform: translateX(4px); }
+
+  /* EXPERIENCE */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 2rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.45rem;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(0,229,176,0.4);
+  }
+
+  .timeline-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-company {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  .timeline-item ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .timeline-item ul li {
+    font-size: 0.9rem;
+    color: rgba(232,234,240,0.65);
+    line-height: 1.7;
+    margin-bottom: 0.4rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .timeline-item ul li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.7rem;
+    top: 2px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .edu-card {
+    background: var(--bg2);
+    padding: 2rem;
+  }
+
+  .edu-card .degree {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-card .school {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .edu-card .detail {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* CERTS */
+  .certs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+
+  .cert-item:hover { border-color: var(--accent); }
+
+  .cert-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(0,229,176,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .cert-item h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-item p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 6rem 4rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .contact-text h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .contact-text p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .contact-link .cl-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.1rem;
+  }
+
+  .contact-link .cl-value {
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .contact-link .cl-arrow {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover .cl-arrow {
+    transform: translateX(4px);
+    color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 1.5rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-label { animation: fadeUp 0.6s ease 0.1s both; }
+  h1.hero-name { animation: fadeUp 0.6s ease 0.25s both; }
+  .hero-tagline { animation: fadeUp 0.6s ease 0.4s both; }
+  .hero-actions { animation: fadeUp 0.6s ease 0.55s both; }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.85em;
+    background: var(--accent);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* DIVIDER */
+  .full-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .contact-section { padding: 4rem 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; }
+    .hero-scroll { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KM — portfolio.v1</div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Disponível para contratação</div>
+  <h1 class="hero-name">
+    <span class="first">Karine</span><br>
+    <span class="last">Menezes<span class="cursor"></span></span>
+  </h1>
+  <p class="hero-tagline">
+    Dados que contam histórias. Automações que liberam tempo.<br>
+    Estudante de Sistemas de Informação focada em Python, SQL e ETL.
+  </p>
+  <div class="hero-actions">
+    <a href="#projetos" class="btn btn-primary">Ver projetos</a>
+    <a href="#contato" class="btn btn-ghost">Entrar em contato</a>
+    <a href="https://github.com/nine-ajl" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</div>
+
+<div class="full-divider"></div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="section-label">01 — Sobre</div>
+  <h2 class="section-title">Transformo dados<br>em decisões.</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Sou estudante de <strong>Sistemas de Informação</strong> (7º período) em Manaus — AM, com perfil <em>hands-on</em> voltado para resolução de problemas reais por meio da tecnologia e dos dados.</p>
+      <p>Tenho experiência prática em <strong>processamento e transformação de dados</strong> de múltiplas fontes: Excel, CSV, JSON e APIs REST. No meu estágio na Stringhini, atuei diretamente na validação e higienização de grandes volumes de informações, além de desenvolver automações com VBA que reduziram drasticamente o esforço manual da equipe.</p>
+      <p>Fundei e desenvolvi a plataforma <strong>WorkHire</strong> — uma aplicação de recrutamento impulsionada por IA — onde estruturei bancos de dados relacionais em PostgreSQL e integrei APIs de LLMs. Esse projeto sintetiza minha capacidade de ir do dado bruto à solução funcional.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="num">7º</div>
+        <div class="label">período em SI</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">1+</div>
+        <div class="label">ano de experiência</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">6</div>
+        <div class="label">projetos no GitHub</div>
+      </div>
+      <div class="stat-box">
+        <div class="num">360h</div>
+        <div class="label">em formação técnica</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">02 — Competências</div>
+  <h2 class="section-title">Stack técnica.</h2>
+  <div class="skills-wrapper">
+    <div class="skill-category">
+      <h3>Linguagens & Automação</h3>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">VBA / Macros</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">HTML / CSS</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Dados & ETL</h3>
+      <div class="skill-tags">
+        <span class="tag">ETL</span>
+        <span class="tag">Data Quality</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">JSON / CSV / Excel</span>
+        <span class="tag">APIs REST</span>
+        <span class="tag">Webhooks</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Banco de Dados</h3>
+      <div class="skill-tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Supabase</span>
+        <span class="tag">NoSQL</span>
+        <span class="tag">Modelagem Relacional</span>
+      </div>
+    </div>
+    <div class="skill-category">
+      <h3>Ferramentas & Workflow</h3>
+      <div class="skill-tags">
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">n8n</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Jupyter Notebook</span>
+        <span class="tag">Excel Avançado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- PROJETOS -->
+<section id="projetos">
+  <div class="section-label">03 — Projetos</div>
+  <h2 class="section-title">O que eu construí.</h2>
+  <div class="projects-grid">
+
+    <!-- Featured -->
+    <div class="project-card featured">
+      <div>
+        <div class="project-num">01 — Projeto Principal</div>
+        <h3>WorkHire</h3>
+        <p class="subtitle">Plataforma de Recrutamento Técnico com IA</p>
+        <p>Plataforma end-to-end de recrutamento onde estruturei o banco de dados relacional em PostgreSQL (Supabase), integrei APIs de LLMs para análise de candidatos e desenvolvi o pipeline de dados entre o backend e os modelos de linguagem.</p>
+        <div class="tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Supabase</span>
+          <span class="tech-tag">API REST</span>
+          <span class="tech-tag">LLM</span>
+          <span class="tech-tag">Git</span>
+        </div>
+        <a href="https://github.com/nine-ajl" class="project-link" target="_blank">Ver no GitHub</a>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;background:var(--bg3);border:1px solid var(--border);padding:2rem;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--accent);line-height:2;letter-spacing:0.05em;">
+        <div>
+          <div style="color:var(--muted);margin-bottom:0.5rem;"># workhire pipeline</div>
+          <div>candidate_data = api.fetch()</div>
+          <div>clean = etl.transform(data)</div>
+          <div>analysis = llm.analyze(clean)</div>
+          <div>db.insert(analysis)</div>
+          <div style="margin-top:0.5rem;color:var(--muted);">→ match_score: <span style="color:#fff">0.94</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projeto 2 -->
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <h3>Análise de Criptomoedas</h3>
+      <p class="subtitle">analise-criptomoedas-api</p>
+      <p>Consumo de API de mercado cripto, transformação e análise exploratória dos dados com Python e Jupyter Notebook.</p>
+      <div class="tech">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Jupyter</span>
+        <span class="tech-tag">API REST</span>
+        <span class="tech-tag">Pandas</span>
+      </div>
+      <a href="https://github.com/nine-ajl/analise-criptomoedas-api" class="project-link" target="_blank">Ver no GitHub</a>
+    </div>
+
+    <!-- Projeto 3 -->
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <h3>CineStream Database</h3>
+      <p class="subtitle">cinestream-database</p>
+      <p>Modelagem e estruturação de banco de dados relacional para uma plataforma de streaming, com schema SQL completo.</p>
+      <div class="tech">
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">Modelagem</span>
+      </div>
+      <a href="https://github.com/nine-ajl/cinestream-database" class="project-link" target="_blank">Ver no GitHub</a>
+    </div>
+
+    <!-- Projeto 4 -->
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <h3>Gestão Escolar SQL</h3>
+      <p class="subtitle">gestao-escolar-sql</p>
+      <p>Sistema de banco de dados para gestão escolar — modelagem de entidades, relacionamentos e consultas complexas.</p>
+      <div class="tech">
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">Banco Relacional</span>
+        <span class="tech-tag">Queries</span>
+      </div>
+      <a href="https://github.com/nine-ajl/gestao-escolar-sql" class="project-link" target="_blank">Ver no GitHub</a>
+    </div>
+
+    <!-- Projeto 5 -->
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <h3>Pipeline ETL de Vendas</h3>
+      <p class="subtitle">n8n-sales-etl-pipeline</p>
+      <p>Pipeline automatizado de ETL com n8n para processar e transformar dados de vendas, integrando múltiplas fontes de dados.</p>
+      <div class="tech">
+        <span class="tech-tag">n8n</span>
+        <span class="tech-tag">ETL</span>
+        <span class="tech-tag">Automação</span>
+        <span class="tech-tag">Webhooks</span>
+      </div>
+      <a href="https://github.com/nine-ajl/n8n-sales-etl-pipeline" class="project-link" target="_blank">Ver no GitHub</a>
+    </div>
+
+    <!-- Projeto 6 -->
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <h3>Biblioteca Imperial</h3>
+      <p class="subtitle">projeto-biblioteca-imperial</p>
+      <p>Aplicação web com JavaScript para gerenciamento de acervo bibliográfico, com interface e lógica de busca.</p>
+      <div class="tech">
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">HTML</span>
+        <span class="tech-tag">CSS</span>
+      </div>
+      <a href="https://github.com/nine-ajl/projeto-biblioteca-imperial" class="project-link" target="_blank">Ver no GitHub</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia">
+  <div class="section-label">04 — Experiência</div>
+  <h2 class="section-title">Trajetória.</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">JAN 2024 — MAR 2025</div>
+      <h3>Estagiária de Qualidade de Dados e Processos</h3>
+      <div class="timeline-company">Stringhini</div>
+      <ul>
+        <li>Coleta, validação e higienização de dados brutos de planilhas e sistemas, garantindo integridade sistêmica</li>
+        <li>Desenvolvimento de automações e scripts com Macros/VBA no Excel, reduzindo drasticamente o esforço manual da equipe</li>
+        <li>Organização, padronização e documentação de processos relacionados à qualidade e tratamento dos dados do setor</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2023 — 2024</div>
+      <h3>Treinadora de Inteligência Artificial (LLM Specialist)</h3>
+      <div class="timeline-company">Freelancer</div>
+      <ul>
+        <li>Análise de dados textuais e estruturação de informações para refinamento de modelos de IA (LLMs)</li>
+        <li>Identificação e documentação de padrões de alucinações e erros lógicos nos algoritmos</li>
+        <li>Elaboração de relatórios técnicos detalhados para equipes de engenharia</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<div class="full-divider"></div>
+
+<!-- FORMAÇÃO -->
+<section id="formacao">
+  <div class="section-label">05 — Formação</div>
+  <h2 class="section-title">Educação.</h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="degree">Bacharelado em Sistemas de Informação</div>
+      <div class="school">Universidade Cruzeiro do Sul · 7º Período</div>
+      <div class="detail">Conclusão prevista: Dezembro de 2026. Foco em banco de dados, Python para análise de dados, segurança da informação e arquitetura de sistemas.</div>
+    </div>
+    <div class="edu-card">
+      <div class="degree">Bacharelado em Administração</div>
+      <div class="school">FMU · 1 ano concluído</div>
+      <div class="detail">Base em visão estratégica de processos, alinhamento de dados aos objetivos organizacionais e gestão empresarial.</div>
+    </div>
+  </div>
+
+  <br><br>
+  <div class="section-label">Certificações</div>
+  <div class="certs-list" style="margin-top:1.5rem;">
+    <div class="cert-item">
+      <div class="cert-icon">ADA</div>
+      <div>
+        <h4>Diverse Dev — Ada Tech</h4>
+        <p>360h · SQL, APIs REST, Lógica de Programação, Metodologias Ágeis</p>
+      </div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">ALU</div>
+      <div>
+        <h4>Imersão Digital — Alura</h4>
+        <p>76h · Análise de Dados, Dashboards, IA</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<div class="contact-section" id="contato">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-label">06 — Contato</div>
+      <h2>Vamos trabalhar<br>juntos?</h2>
+      <p>Estou disponível para estágio em tratamento de dados, automação e engenharia de dados. Aberta a oportunidades presenciais ou remotas.</p>
+      <a href="mailto:kaholiveira249@gmail.com" class="btn btn-primary">Enviar e-mail</a>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:kaholiveira249@gmail.com" class="contact-link">
+        <div>
+          <div class="cl-label">E-mail</div>
+          <div class="cl-value">kaholiveira249@gmail.com</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://github.com/nine-ajl" class="contact-link" target="_blank">
+        <div>
+          <div class="cl-label">GitHub</div>
+          <div class="cl-value">github.com/nine-ajl</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <a href="https://www.linkedin.com/in/" class="contact-link" target="_blank">
+        <div>
+          <div class="cl-label">LinkedIn</div>
+          <div class="cl-value">Karine de Oliveira Menezes</div>
+        </div>
+        <span class="cl-arrow">→</span>
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <div>
+          <div class="cl-label">Localização</div>
+          <div class="cl-value">Manaus, AM — Brasil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Karine de Oliveira Menezes</p>
+  <p>Dados & Automação · Manaus, AM</p>
+</footer>
+
+</body>
+</html>
